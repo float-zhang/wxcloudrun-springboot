@@ -1,6 +1,7 @@
 server:
   port: 80
-
+  ssl:
+    enabled: false  # 明确禁用HTTPS
 
 spring:
   datasource:
@@ -23,3 +24,4 @@ spring:
 
 mybatis:
   mapper-locations: classpath*:mapper/*Mapper.xml
+
