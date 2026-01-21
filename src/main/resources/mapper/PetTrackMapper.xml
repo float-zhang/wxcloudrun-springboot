@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.tencent.wxcloudrun.dao.PetTrackRepository">
+
+    <resultMap id="petTrackMapper" type="com.tencent.wxcloudrun.model.PetTrack">
+        <id property="id" column="id"/>
+        <result property="openid" column="openid"/>
+        <result property="mainBreed" column="main_breed"/>
+        <result property="petImage" column="pet_image"/>
+        <result property="latitude" column="latitude"/>
+        <result property="longitude" column="longitude"/>
+        <result property="address" column="address"/>
+        <result property="timestamp" column="timestamp"/>
+        <result property="createTime" column="create_time" javaType="java.time.LocalDateTime"/>
+    </resultMap>
+
+    <insert id="insertPetTrack" parameterType="com.tencent.wxcloudrun.model.PetTrack" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `pet_tracks`(`openid`, `main_breed`, `pet_image`, `latitude`, `longitude`, `address`, `timestamp`, `create_time`)
+        VALUES(#{openid}, #{mainBreed}, #{petImage}, #{latitude}, #{longitude}, #{address}, #{timestamp}, #{createTime})
+    </insert>
+
+    <select id="findNearbyPets" resultMap="petTrackMapper">
+        SELECT `id`, `openid`, `main_breed`, `pet_image`, `latitude`, `longitude`, `address`, `timestamp`, `create_time`
+        FROM `pet_tracks`
+        WHERE `latitude` BETWEEN #{minLat} AND #{maxLat}
+          AND `longitude` BETWEEN #{minLng} AND #{maxLng}
+        ORDER BY `timestamp` DESC
+    </select>
+
+</mapper>
